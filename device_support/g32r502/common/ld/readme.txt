@@ -1,14 +1,12 @@
 FILE:    readme.txt
-TITLE:   G32R502 GNU linker script selection and comment alignment
-VERSION: 1.0.0
-DATE:    2026-08-10
+TITLE:   G32R502 GNU linker script selection
+VERSION: 1.0.1
+DATE:    2026-12-16
 
 G32R502 GNU Linker Scripts (Eclipse / GCC / Clang)
 ==================================================
 
 Location: device_support/g32r502/common/ld/
-
-This refresh aligns the G32R502 common LD masters and template comments with the G32R501 shape while keeping all 502 layout branches, capacities, VECTOR choices, and RWZI semantics unchanged.
 
 Script selection
 ----------------
@@ -19,6 +17,15 @@ Script selection
 | g32r502xc_itcm_ram.ld | ITCM RAM | Yes (configurable) | Low-latency app code + NVIC |
 | g32r502xc_cbus_flash_noramvector.ld | CBUS Flash | No | DSP/math library benchmarks |
 | g32r502xc_itcm_ram_noramvector.ld | ITCM RAM | No | DSP/math library benchmarks |
+
+Memory fragment (not a product master)
+--------------------------------------
+
+  g32r502xxx_peripheral_memory.ld
+
+MEMORY-only fragment holding the peripheral register blocks. Eclipse projects
+pass it next to the layout master in the linker "-T" script list; it is not a
+product master and must not be used alone.
 
 Template directory
 ------------------
@@ -35,7 +42,8 @@ Layout notes
 - __VECTOR_REGION values 0 / 1 / 2 keep the existing DTCM / ITCM / None meaning.
 - __RWZI_BANK values 0 / 1 / 2 keep the existing DTCM / ITCM / spill meaning.
 - itcm_ram / itcm_ram_noramvector still require generic RW/ZI to stay in DTCM.
-- This update only revises comments, section notes, header wrappers, and date fields.
+- G32R502 has no system SRAM banks, so the RW/ZI control stays an enumeration.
+  G32R501 uses a bit mask (see device_support/g32r501/common/ld/readme.txt).
 
 Copy into your project
 ----------------------
@@ -43,8 +51,9 @@ Copy into your project
 Eclipse projects reference ${ProjDirPath}/g32r502xc_*.ld under project/Eclipse/.
 After updating masters here, run:
 
-  python python_tools/linker_sync/g32r502_sync_linker_copies.py --apply
+  python python_tools/linker_sync/scripts/g32r502_sync_linker_copies.py --apply
 
-Stack / heap values and local Wizard edits in each project copy are preserved.
+Drop --apply for a preview. Stack / heap values and local Wizard edits in each
+project copy are preserved.
 
 See also: common/sct/readme.txt (MDK), common/icf/readme.txt (IAR).

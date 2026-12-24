@@ -851,7 +851,7 @@
                 </option>
                 <option>
                     <name>IlinkAdditionalLibs</name>
-                    <state>$PROJ_DIR$\..\..\..\..\..\..\..\..\libraries\calibration\hrpwm\g32r502\lib\SFO_ICC.a</state>
+                    <state>$PROJ_DIR$\..\..\..\..\..\..\..\..\libraries\calibration\hrpwm\g32r502\lib\SFO_v2_ICC.a</state>
                 </option>
                 <option>
                     <name>IlinkOverrideProgramEntryLabel</name>

@@ -4,9 +4,9 @@
 //
 // TITLE:   Device setup for examples.
 //
-// VERSION: 1.0.0
+// VERSION: 1.0.1
 //
-// DATE:    2026-06-30
+// DATE:    2026-12-18
 //
 //###########################################################################
 //
@@ -50,6 +50,8 @@
 // 2. Changed file name to g32r502_device.c to reflect the architecture.
 // 3. Adjusted clock and peripheral initialization functions for G32R502.
 // 4. Updated calls to use G32R502-specific structures and definitions.
+// - 2026-12-18:
+// 1. Raise the core LDO to 1.15 V in Device_init when SYSCLK is above 160 MHz.
 //
 //###########################################################################
 
@@ -93,6 +95,17 @@ void Device_init(void)
     //
     // Set up PLL control and clock dividers
     //
+
+    //
+    // If SYSCLK will exceed 160 MHz, raise core LDO to 1.15 V before enabling
+    // the PLL output. Required for full-temperature stability; do not change
+    // LDO when SYSCLK is 160 MHz or below.
+    //
+    if(DEVICE_SYSCLK_FREQ > 160000000U)
+    {
+        SysCtl_setLDOVoltage(SYSCTL_LDOVOLT_6);
+    }
+
     SysCtl_setClock(DEVICE_SETCLOCK_CFG);
 
     //

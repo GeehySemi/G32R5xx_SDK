@@ -174,144 +174,144 @@ void ADC_init()
     //     SOC number       : 0
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER0, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 1 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 1
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER1, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 2 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 2
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER2, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 3 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 3
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER3, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 4 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 4
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER4, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 5 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 5
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER5, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 6 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 6
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER6, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER6, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER6, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 7 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 7
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT2
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER7, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER7, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER7, ADC_INT_SOC_TRIGGER_ADCINT2);
     // Start of Conversion 8 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 8
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER8, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER8, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER8, ADC_INT_SOC_TRIGGER_ADCINT1);
     // Start of Conversion 9 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 9
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER9, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER9, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER9, ADC_INT_SOC_TRIGGER_ADCINT1);
     // Start of Conversion 10 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 10
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER10, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER10, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER10, ADC_INT_SOC_TRIGGER_ADCINT1);
     // Start of Conversion 11 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 11
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER11, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER11, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER11, ADC_INT_SOC_TRIGGER_ADCINT1);
     // Start of Conversion 12 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 12
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER12, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER12, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER12, ADC_INT_SOC_TRIGGER_ADCINT1);
     // Start of Conversion 13 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 13
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER13, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER13, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER13, ADC_INT_SOC_TRIGGER_ADCINT1);
     // Start of Conversion 14 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 14
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER14, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER14, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER14, ADC_INT_SOC_TRIGGER_ADCINT1);
     // Start of Conversion 15 Configuration
     // Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
     //     SOC number       : 15
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 30 SYSCLK cycles
+    //     Sample Window    : 60 SYSCLK cycles (300 ns @ 200 MHz; AHB==SYSCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_ADCINT1
-    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER15, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 30U);
+    ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER15, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 60U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER15, ADC_INT_SOC_TRIGGER_ADCINT1);
     // ADC Interrupt 1 Configuration
     //     SOC/EOC number  : 6
@@ -356,5 +356,5 @@ void AS_init()
     AS_disableTemperatureSensor();
     // EVAL default: internal reference (ADCA/ADCC same mode).
     // Full-scale behaves as ~3.3 V; do not use external mode unless VREFHI is driven.
-    AS_setAnalogReferenceInternal(AS_VREFHIA | AS_VREFHIC);
+    AS_setAnalogReferenceInternal();
 }

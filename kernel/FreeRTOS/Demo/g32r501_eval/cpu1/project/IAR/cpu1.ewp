@@ -231,7 +231,7 @@
                 <debug>1</debug>
                 <option>
                     <name>CCDefines</name>
-                    <state>__G32R501XX__</state><state>__ARM_ARCH_8_1M_MAIN___</state><state>__ARM_TARGET_COPROC</state><state>__G32R501__</state><state>__CORE_CPU0__</state><state>G32R501_EVAL</state><state>__ZIDIAN_FCAU__</state></option>
+                    <state>__G32R501XX__</state><state>__ARM_ARCH_8_1M_MAIN___</state><state>__ARM_TARGET_COPROC</state><state>__G32R501__</state><state>__CORE_CPU1__</state><state>G32R501_EVAL</state><state>__ZIDIAN_FCAU__</state></option>
                 <option>
                     <name>CCPreprocFile</name>
                     <state>0</state>
@@ -539,7 +539,7 @@
                 </option>
                 <option>
                     <name>ADefines</name>
-                    <state>__G32R501XX__</state><state>__ARM_ARCH_8_1M_MAIN___</state><state>__ARM_TARGET_COPROC</state><state>__G32R501__</state><state>__CORE_CPU0__</state><state>G32R501_EVAL</state><state>__ZIDIAN_FCAU__</state></option>
+                    <state>__G32R501XX__</state><state>__ARM_ARCH_8_1M_MAIN___</state><state>__ARM_TARGET_COPROC</state><state>__G32R501__</state><state>__CORE_CPU1__</state><state>G32R501_EVAL</state><state>__ZIDIAN_FCAU__</state></option>
                 <option>
                     <name>AList</name>
                     <state>0</state>

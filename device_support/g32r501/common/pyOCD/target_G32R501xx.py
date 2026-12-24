@@ -95,38 +95,40 @@ FLASH_ALGO = {
 }
 
 OTP_ALGO = {
-    'load_address': 0x20300000,
+    'load_address': 0x20303e94,
     'instructions': [
         0xe7fdbe00,
         0x4178f100, 0x1280f5a0, 0x2f20f5b1, 0x0385f244, 0x912fea5f, 0x2f20f5b2, 0x922fea5f, 0x3f50ebb3,
         0x0002ea41, 0x911fea5f, 0x47704308, 0xf64eb580, 0xf2ce5188, 0x680a0100, 0x020cf042, 0x2101600a,
         0x111cee00, 0x4152f246, 0x0102f2c5, 0xf042880a, 0x800a0268, 0x0285f244, 0xebb22100, 0xee003f50,
         0xd00b111c, 0x4178f100, 0x2f20f5b1, 0xf5a0d306, 0x0c401080, 0xd9012804, 0xbd802000, 0x210a2000,
-        0x0001f2c5, 0xf838f000, 0x2000b920, 0xf839f000, 0xd0f12800, 0xbd802001, 0x47702000, 0x47702000,
-        0x41f0e92d, 0x4606b082, 0xf0004248, 0xf04f0007, 0x18440800, 0x4615d01c, 0x46294630, 0x23002202,
-        0x8000f8cd, 0x8004f8cd, 0xf820f000, 0xbf004607, 0xf821f000, 0xd1fb2802, 0x3c08b947, 0x0608f106,
-        0x0508f105, 0xf04fd1e8, 0xe0010800, 0x0801f04f, 0xb0024640, 0x81f0e8bd, 0x0c01f244, 0x0c00f2c1,
-        0xf2444760, 0xf2c10c31, 0x47600c00, 0x4c79f244, 0x0c00f2c1, 0xf2444760, 0xf2c10c1d, 0x47600c00,
-        0x00000000,
+        0x0001f2c5, 0xf85af000, 0x2000b920, 0xf85bf000, 0xd0f12800, 0xbd802001, 0x47702000, 0x47702000,
+        0x4df0e92d, 0x4614b084, 0x4606468b, 0x3afff04f, 0x0808f10d, 0xbf00e002, 0xb3b82000, 0x0f00f1bb,
+        0x0770d038, 0x465dd1f8, 0x0f08f1bb, 0xa008f8cd, 0x2508bf28, 0xa00cf8cd, 0xf0454620, 0x4641e001,
+        0x2b01f810, 0x2b01f801, 0xc007f00f, 0x30019802, 0x9803bf04, 0x0001f110, 0x2700d010, 0x46414630,
+        0x23002202, 0x97019700, 0xf822f000, 0xbf004607, 0xf823f000, 0xd1fb2802, 0xd1cd2f00, 0x0b05ebab,
+        0x442e2001, 0xb108442c, 0xc039f02f, 0xb0042001, 0x8df0e8bd, 0xb0042000, 0x8df0e8bd, 0x0c01f244,
+        0x0c00f2c1, 0xf2444760, 0xf2c10c31, 0x47600c00, 0x4c79f244, 0x0c00f2c1, 0xf2444760, 0xf2c10c1d,
+        0x47600c00, 0x00000000,
     ],
-    'pc_init': 0x20300031,
-    'pc_unInit': 0x2030009d,
-    'pc_program_page': 0x203000a5,
-    'pc_erase_sector': 0x203000a1,
-    'static_base': 0x20300124,
-    'begin_stack': 0x20301930,
-    'end_stack': 0x20301130,
-    'begin_data': 0x20300130,
+    'pc_init': 0x20303ec5,
+    'pc_unInit': 0x20303f31,
+    'pc_program_page': 0x20303f39,
+    'pc_erase_sector': 0x20303f35,
+    'static_base': 0x20303ffc,
+    'begin_stack': 0x20302e90,
+    'end_stack': 0x20300000,
+    'begin_data': 0x20303690,
     'page_size': 0x800,
     'analyzer_supported': False,
     'analyzer_address': 0x00000000,
-    'page_buffers': [0x20300130, 0x20300930],
+    'page_buffers': [0x20303690, 0x20302e90],
     'min_program_length': 0x800,
     'ro_start': 0x4,
-    'ro_size': 0x120,
-    'rw_start': 0x124,
+    'ro_size': 0x164,
+    'rw_start': 0x168,
     'rw_size': 0x4,
-    'zi_start': 0x128,
+    'zi_start': 0x16c,
     'zi_size': 0x0,
     'flash_start': 0x0810A000,
     'flash_size': 0x800,
@@ -919,7 +921,25 @@ class G32R501xxBase(CoreSightTarget):
             if previous_core is not None and previous_core in self.cores:
                 self.selected_core = previous_core
 
+    def unlock_device(self) -> None:
+        """Inject DCS CSM keys before CoreSight discovery.
+
+        Zone GRAB + cold POR locks AHB until CSMKEY is written. The stock
+        CoreSight sequence runs discovery before ``post_connect_hook``, so
+        default key apply must happen here (after ``dp_init``). User scripts
+        only need ``configure_startup(decrypt_keys=...)`` / ``will_connect``;
+        optional user ``unlock_device`` still runs first when present.
+        """
+        if self.delegate_implements('unlock_device'):
+            self.call_delegate('unlock_device')
+        try:
+            LOG.info("G32R501 unlock_device: r501_dcs_setup before discovery")
+            self.r501_dcs_setup(log_sequence=True)
+        except exceptions.Error as exc:
+            LOG.warning("G32R501 unlock_device: r501_dcs_setup failed: %s", exc)
+
     def post_connect_hook(self):
+        # After reset release: CFGSMS/CSM refresh + bootmode/CPU/vector bring-up.
         self.apply_startup_configuration()
 
     def _is_flash_cli_reset(self) -> bool:

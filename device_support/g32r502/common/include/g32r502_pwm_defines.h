@@ -4,9 +4,9 @@
 //
 // TITLE:   g32r502 Device PWM Register Bit Defines
 //
-// VERSION: 1.0.0
+// VERSION: 1.0.1
 //
-// DATE:    2026-06-30
+// DATE:    2026-12-18
 //
 //###########################################################################
 //
@@ -49,6 +49,8 @@
 // 1. Updated header file title for G32R502 PWM register definitions.
 // 2. Changed file name to g32r502_pwm_defines.h to match the architecture.
 // 3. Adjusted register bit definitions to align with G32R502 specifications.
+// - 2026-12-18:
+// 1. Remove the DC_TRIPIN15 trip-select macro.
 //
 //###########################################################################
 
@@ -318,7 +320,6 @@ extern "C" {
 #define DC_TRIPIN12      0xB
 //      Reserved         0xC
 #define DC_TRIPIN14      0xD
-#define DC_TRIPIN15      0xE
 #define DC_COMBINATION   0xF
 
 //

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Release Notes for G32R5xx SDK</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; background: #fff; color: #333; margin: 20px; }
+        h1 { font-size: 24px; color: #03234c; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        h2 { font-size: 18px; color: #03234c; margin-top: 20px; }
+        .collapse { margin-bottom: 10px; }
+        .collapse input[type=checkbox] { display: none; }
+        .collapse label { cursor: pointer; color: #2cd1a2; font-weight: bold; display: block; background: #f5f5f5; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .collapse label:hover { background: #e8e8e8; }
+        .collapse input[type=checkbox]:checked + label { background: #03234c; color: #fff; border-color: #03234c; }
+        .collapse .content { display: none; padding: 15px; border: 1px solid #ddd; border-top: none; border-radius: 0 0 4px 4px; }
+        .collapse input[type=checkbox]:checked ~ .content { display: block; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 5px; }
+        .header-title { text-align: center; margin-bottom: 30px; }
+        mark { background: #A6FFE6; color: #03234c; padding: 0.2em; }
+        code { font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="header-title">
+    <h1>Release Notes for <mark>&nbsp;G32R5xx SDK&nbsp;</mark></h1>
+</div>
+
+<h1 id="update-history">Update History</h1>
+
+<!-- V1.1.2 / 10-December-2026 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v112-2026" checked>
+    <label for="collapse-v112-2026">V1.1.2 / 10-December-2026</label>
+    <div class="content">
+        <ul>
+            <li>Flash download algorithms:
+                <ul>
+                    <li>Update flash download algorithms.</li>
+                    <li>CMSIS-Pack Geehy.G32R5xx_DFP 1.0.4 and IAR Device Add-on v1.0.3.</li>
+                </ul>
+            </li>
+            <li>Documentation:
+                <ul>
+                    <li>AN1196 G32R502 Migration Guide V1.0 (Chinese and English PDF).</li>
+                    <li>AN1125 Quick Start Guide V1.2 notes for MDK with J-Link.</li>
+                </ul>
+            </li>
+            <li>Device drivers:
+                <ul>
+                    <li>ADC, AS, SYSCTL, CANFD, QSPI, PWM, XBAR, PMBUS, DMA, DBGMCU, Flash, CAP, and GPIO.</li>
+                </ul>
+            </li>
+            <li>Debug support and libraries:
+                <ul>
+                    <li>Update J-Link scripts and pyOCD support.</li>
+                    <li>Deliver SFO calibration library SFO_v2.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- V1.1.1 / 31-August-2026 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v111-2026">
+    <label for="collapse-v111-2026">V1.1.1 / 31-August-2026</label>
+    <div class="content">
+        <ul>
+            <li>Device support:
+                <ul>
+                    <li>Optimized G32R501 device support.</li>
+                    <li>Integrated G32R502 device support into G32R5xx SDK (device_support, driverlib, libraries, examples, and related utilities), unifying G32R501 and G32R502 delivery in a single package.</li>
+                </ul>
+            </li>
+            <li>CMSIS-Pack:
+                <ul>
+                    <li>Updated CMSIS-Pack / device description baseline for G32R502 (see package/ and docs application notes for details).</li>
+                </ul>
+            </li>
+            <li>MDK scatter:
+                <ul>
+                    <li>Restored Stack Top Location in the Stack/Heap Configuration Wizard for MDK scatter (*.sct).</li>
+                    <li>G32R501: DTCM (default), SRAM1, SRAM2, SRAM3 (same enum as prior G32R501 packages; no ITCM stack option).</li>
+                    <li>G32R502: DTCM (default), ITCM (no SRAM1/2/3 options).</li>
+                    <li>Default remains DTCM; leaving the default unchanged keeps the prior stack layout. Heap follows the selected stack bank. Boot Status Snapshot (if enabled) stays at the DTCM top.</li>
+                    <li>Scope: MDK *.sct only in this release; IAR/Eclipse linker scripts are tracked separately.</li>
+                    <li>FlashAPI example scatter files (*_lnk.sct): Stack Top Location options follow each example layout (kernel images: SRAM1 on G32R501; LFU/LDFU: DTCM or DTCM/ITCM on G32R502 as shown in the scatter wizard).</li>
+                </ul>
+            </li>
+            <li>Device drivers:
+                <ul>
+                    <li>QSPI.SWITCH bit1 qspi_ssi_sleep removed per latest user manual (bitfield, driverlib hw_qspi.h, and related CMSIS-SVD / generated headers).</li>
+                    <li>G32R502 DCS: SVD and g32r502_dcs.h aligned with DCS user manual V1.0. Breaking rename: SECERRCLR, Z1/Z2_OTPSECLOCK (JTAGLOCK/PSWDLOCK), Z1_BOOTDEF_HIGH/LOW, Z1_BOOTPIN_CONFIG, Z1_GPREG2 replace legacy SEERRCLR, Z1LOCK, Z1BOOTH, CSPSLOCK, etc.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- V1.1.0 / 15-April-2025 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v110-2025">
+    <label for="collapse-v110-2025">V1.1.0 / 15-April-2025</label>
+    <div class="content">
+        <ul>
+            <li>Defect fixes:
+                <ul>
+                    <li>Fixed certain defects in the SDK.</li>
+                </ul>
+            </li>
+            <li>Project configuration:
+                <ul>
+                    <li>Updated MDK and IAR project configurations to support dual-core device variants, including adjustments to the corresponding dual-core linker files.</li>
+                    <li>GCC-based linker scripts: Created a new ld folder (device_support\g32r501\common\ld) containing .ld scripts for GCC-based projects.</li>
+                </ul>
+            </li>
+            <li>Debug support:
+                <ul>
+                    <li>Added a J-Link debug script (JLinkSettings.JLinkScript) located in device_support\g32r501\common\Jlink.</li>
+                    <li>Introduced pyOCD support under device_support\g32r501\common\pyOCD.</li>
+                </ul>
+            </li>
+            <li>Examples:
+                <ul>
+                    <li>Provided new example projects, such as i2c_ex6_eeprom_interrupt, and other additional demonstration routines.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- V1.0.0 / 15-January-2025 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v100-2025">
+    <label for="collapse-v100-2025">V1.0.0 / 15-January-2025</label>
+    <div class="content">
+        <ul>
+            <li>First release:
+                <ul>
+                    <li>First Release version of G32R501 SDK.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

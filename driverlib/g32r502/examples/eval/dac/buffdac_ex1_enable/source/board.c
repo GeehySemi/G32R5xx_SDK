@@ -101,7 +101,7 @@ void AS_init(){
     // Disables the temperature sensor output to the ADC.
     AS_disableTemperatureSensor();
     // Set the analog voltage reference selection to external.
-    AS_setAnalogReferenceExternal( AS_VREFHIA | AS_VREFHIC );
+    AS_setAnalogReferenceExternal();
 }
 //*****************************************************************************
 //

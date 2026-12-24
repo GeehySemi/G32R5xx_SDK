@@ -536,7 +536,8 @@ void configureADC(uint32_t adcBase)
 void configureADCSOC(uint32_t adcBase, uint16_t channel)
 {
     //
-    // Determine minimum acquisition window (in SYSCLKS) based on resolution
+    // Acquisition window in SYSCLK cycles (API max 512 => 2560 ns @ 200 MHz;
+    // AHB==SYSCLK). Value kept at 512 (cannot double to match 501 ns).
     // - NOTE: A longer sampling window will be required if the ADC driving
     //   source is less than ideal (an ideal source would be a high bandwidth
     //   op-amp with a small series resistance).

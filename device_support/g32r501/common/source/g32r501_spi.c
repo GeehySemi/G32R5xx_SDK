@@ -4,9 +4,9 @@
 //
 // TITLE:   g32r501 SPI Initialization & Support Functions.
 //
-// VERSION: 1.0.0
+// VERSION: 1.0.1
 //
-// DATE:    2025-01-15
+// DATE:    2026-12-18
 //
 //###########################################################################
 //
@@ -50,6 +50,8 @@
 // 2. Changed file name to g32r501_spi.c to reflect the architecture.
 // 3. Adjusted baud rate calculation to match G32R501 specifications.
 // 4. Updated SPI register configurations for G32R501 device.
+// - 2026-12-18:
+// 1. Move the SPIA chip-select pin setup from GPIO19 to GPIO11.
 //
 //###########################################################################
 
@@ -156,7 +158,7 @@ void InitSpiaGpio()
     GpioCtrlRegs.GPAPUD.bit.GPIO17 = 0; // Enable pull-up on GPIO17 (SPISOMIA)
     // GpioCtrlRegs.GPAPUD.bit.GPIO3 = 0;  // Enable pull-up on GPIO3 (SPISOMIA)
     GpioCtrlRegs.GPAPUD.bit.GPIO18 = 0; // Enable pull-up on GPIO18 (SPICLKA)
-    GpioCtrlRegs.GPAPUD.bit.GPIO19 = 0; // Enable pull-up on GPIO19 (SPISTEA)
+    GpioCtrlRegs.GPAPUD.bit.GPIO11 = 0; // Enable pull-up on GPIO11 (SPISTEA)
 
     //
     // Set qualification for selected pins to asynch only
@@ -169,7 +171,7 @@ void InitSpiaGpio()
     GpioCtrlRegs.GPAQSEL2.bit.GPIO17 = 3; // Asynch input GPIO17 (SPISOMIA)
     // GpioCtrlRegs.GPAQSEL1.bit.GPIO3 = 3;  // Asynch input GPIO3 (SPISOMIA)
     GpioCtrlRegs.GPAQSEL2.bit.GPIO18 = 3; // Asynch input GPIO18 (SPICLKA)
-    GpioCtrlRegs.GPAQSEL2.bit.GPIO19 = 3; // Asynch input GPIO19 (SPISTEA)
+    GpioCtrlRegs.GPAQSEL1.bit.GPIO11 = 3; // Asynch input GPIO11 (SPISTEA)
 
     //
     //Configure SPI-A pins using GPIO regs
@@ -183,7 +185,9 @@ void InitSpiaGpio()
     GpioCtrlRegs.GPAMUX2.bit.GPIO17 = 1; // Configure GPIO17 as SPISOMIA
     // GpioCtrlRegs.GPAMUX1.bit.GPIO3 = 2;  // Configure GPIO3 as SPISOMIA
     GpioCtrlRegs.GPAMUX2.bit.GPIO18 = 1; // Configure GPIO18 as SPICLKA
-    GpioCtrlRegs.GPAMUX2.bit.GPIO19 = 1; // Configure GPIO19 as SPISTEA
+    GpioCtrlRegs.GPAMUX1.bit.GPIO11 = 0;
+    GpioCtrlRegs.GPAGMUX1.bit.GPIO11 = 1;
+    GpioCtrlRegs.GPAMUX1.bit.GPIO11 = 3; // Configure GPIO11 as SPISTEA
 
     WRPRT_ENABLE;
 }

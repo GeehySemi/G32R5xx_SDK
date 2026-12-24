@@ -114,7 +114,7 @@ void ADC_init()
     //     SOC number       : 7
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER7, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER7, ADC_INT_SOC_TRIGGER_NONE);
@@ -123,7 +123,7 @@ void ADC_init()
     //     SOC number       : 8
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN1
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER8, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN1, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER8, ADC_INT_SOC_TRIGGER_NONE);
@@ -132,7 +132,7 @@ void ADC_init()
     //     SOC number       : 9
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN2
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER9, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN2, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER9, ADC_INT_SOC_TRIGGER_NONE);
@@ -141,7 +141,7 @@ void ADC_init()
     //     SOC number       : 10
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER10, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER10, ADC_INT_SOC_TRIGGER_NONE);
@@ -150,7 +150,7 @@ void ADC_init()
     //     SOC number       : 11
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN1
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER11, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN1, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER11, ADC_INT_SOC_TRIGGER_NONE);
@@ -159,7 +159,7 @@ void ADC_init()
     //     SOC number       : 12
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN3
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER12, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN3, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER12, ADC_INT_SOC_TRIGGER_NONE);
@@ -168,7 +168,7 @@ void ADC_init()
     //     SOC number       : 13
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN0
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER13, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN0, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER13, ADC_INT_SOC_TRIGGER_NONE);
@@ -177,7 +177,7 @@ void ADC_init()
     //     SOC number       : 14
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN1
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER14, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN1, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER14, ADC_INT_SOC_TRIGGER_NONE);
@@ -186,7 +186,7 @@ void ADC_init()
     //     SOC number       : 15
     //     Trigger          : ADC_TRIGGER_SW_ONLY
     //     Channel          : ADC_CH_ADCIN4
-    //     Sample Window    : 8 SYSCLK cycles
+    //     Sample Window    : 8 APBCLK cycles (80 ns @ 100 MHz APBCLK)
     //     Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
     ADC_setupSOC(myADC0_BASE, ADC_SOC_NUMBER15, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN4, 8U);
     ADC_setInterruptSOCTrigger(myADC0_BASE, ADC_SOC_NUMBER15, ADC_INT_SOC_TRIGGER_NONE);

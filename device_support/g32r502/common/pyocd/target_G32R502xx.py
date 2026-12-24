@@ -101,38 +101,47 @@ FLASH_ALGO = {
 }
 
 OTP_ALGO = {
-    'load_address': 0x20000000,
+    'load_address': 0x20001da0,
     'instructions': [
         0xe7fdbe00,
         0xf5a04601, 0xf36f1280, 0xf1b10111, 0xf2446f00, 0xea5f0385, 0xf5b2911f, 0xea5f2f20, 0xebb3922f,
-        0xea5f3f50, 0x4308901f, 0x47704310, 0xf64eb580, 0xf2ce5188, 0x680a0100, 0x020cf042, 0x2101600a,
-        0x111cee00, 0xf2c42152, 0x880a0101, 0x0268f042, 0xf244800a, 0x21000285, 0x3f50ebb2, 0x111cee00,
-        0x2100d00e, 0x71f6f6cf, 0x22c0f501, 0xf1b24002, 0xd0056f00, 0x10d0f5a0, 0xd2014288, 0xbd802000,
-        0x4000f647, 0xf2c42132, 0xf0000001, 0xb920f839, 0xf0002000, 0x2800f83a, 0x2001d0f0, 0xbf00bd80,
-        0x47702000, 0x47702000, 0x41f0e92d, 0x4606b082, 0xf0004248, 0xf04f0007, 0x18440800, 0x4615d01c,
-        0x46294630, 0x23002202, 0x8000f8cd, 0x8004f8cd, 0xf820f000, 0xbf004607, 0xf821f000, 0xd1fb2802,
-        0x3c08b947, 0x0608f106, 0x0508f105, 0xf04fd1e8, 0xe0010800, 0x0801f04f, 0xb0024640, 0x81f0e8bd,
-        0x0c01f244, 0x0c00f2c1, 0xf6464760, 0xf2c10c01, 0x47600c00, 0x3c21f645, 0x0c00f2c1, 0xf2444760,
-        0xf2c14cd1, 0x47600c00, 0x00000000,
+        0xea5f3f50, 0x4308901f, 0x47704310, 0xf64eb510, 0xf6475188, 0xf2ce4400, 0x680a0100, 0x0401f2c4,
+        0x020cf042, 0x2101600a, 0x111cee00, 0xf2c42152, 0x880a0101, 0x0268f042, 0xf244800a, 0x21000285,
+        0x3f50ebb2, 0x111cee00, 0x2100d010, 0x71f6f6cf, 0x22c0f501, 0xf1b24002, 0xd0076f00, 0x10d0f5a0,
+        0xd2034288, 0x0478f8d4, 0xbd102000, 0x21324620, 0xf8cdf000, 0x2000b920, 0xf8cef000, 0xd0f12800,
+        0xbd102001, 0x47702000, 0x47702000, 0x4df0e92d, 0x2900b084, 0x0a00f04f, 0x4615d03d, 0x4607460c,
+        0x38fff04f, 0x0b08f10d, 0xbf00e004, 0x44371ba4, 0xd02e4435, 0xd1290778, 0x2c084626, 0x8008f8cd,
+        0x2608bf28, 0x46294658, 0xf8cd4632, 0xf000800c, 0x9802f827, 0xbf043001, 0xf1109803, 0xd0e50001,
+        0x46594638, 0x23002202, 0xa000f8cd, 0xf8cd46d8, 0xf000a004, 0x4683f896, 0xf898f000, 0xd1fb2802,
+        0x0f00f1bb, 0xf04f46c3, 0xd0cf38ff, 0x0a01f04f, 0xf04fe001, 0x46500a00, 0xe8bdb004, 0x00008df0,
+        0xf2402a03, 0xf0108030, 0xf0000c03, 0xf8118015, 0xf1bc3b01, 0x44620f02, 0xf811bf98, 0xf800cb01,
+        0xbf383b01, 0x3b01f811, 0x0204f1a2, 0xf800bf98, 0xbf38cb01, 0x3b01f800, 0x0303f011, 0x8025f000,
+        0xf0c03a08, 0xf8518008, 0x3a083b04, 0xcb04f851, 0x1008e8a0, 0x1d12e7f5, 0xf851bf5c, 0xf8403b04,
+        0xf3af3b04, 0x07d28000, 0xf811bf24, 0xf8113b01, 0xbf48cb01, 0x2b01f811, 0xf800bf24, 0xf8003b01,
+        0xbf48cb01, 0x2b01f800, 0xb5104770, 0xf0c03a20, 0xe8b1800b, 0xe8a05018, 0xe8b15018, 0xe8a05018,
+        0x3a205018, 0xaff5f4bf, 0x7c02ea5f, 0xe8b1bf24, 0xe8a05018, 0xbf445018, 0xc018c918, 0x4010e8bd,
+        0x7c82ea5f, 0xf851bf24, 0xf8403b04, 0xbf083b04, 0x07d24770, 0xf831bf28, 0xbf483b02, 0x2b01f811,
+        0xf820bf28, 0xbf483b02, 0x2b01f800, 0xf2444770, 0xf2c10c01, 0x47600c00, 0x0c01f646, 0x0c00f2c1,
+        0xf6454760, 0xf2c13c21, 0x47600c00, 0x4cd1f244, 0x0c00f2c1, 0x00004760, 0x00000000,
     ],
-    'pc_init': 0x20000031,
-    'pc_unInit': 0x200000a5,
-    'pc_program_page': 0x200000ad,
-    'pc_erase_sector': 0x200000a9,
-    'static_base': 0x2000012c,
-    'begin_stack': 0x20001730,
-    'end_stack': 0x20001130,
-    'begin_data': 0x20000130,
+    'pc_init': 0x20001dd1,
+    'pc_unInit': 0x20001e49,
+    'pc_program_page': 0x20001e51,
+    'pc_erase_sector': 0x20001e4d,
+    'static_base': 0x20001ffc,
+    'begin_stack': 0x20000da0,
+    'end_stack': 0x20000000,
+    'begin_data': 0x200015a0,
     'page_size': 0x800,
     'analyzer_supported': False,
     'analyzer_address': 0x00000000,
-    'page_buffers': [0x20000130, 0x20000930],
+    'page_buffers': [0x200015a0, 0x20000da0],
     'min_program_length': 0x800,
     'ro_start': 0x4,
-    'ro_size': 0x128,
-    'rw_start': 0x12c,
+    'ro_size': 0x258,
+    'rw_start': 0x25c,
     'rw_size': 0x4,
-    'zi_start': 0x130,
+    'zi_start': 0x260,
     'zi_size': 0x0,
     'flash_start': 0x0810A000,
     'flash_size': 0x800,
@@ -667,7 +676,25 @@ class G32R502xx(CoreSightTarget):
             if previous_core is not None and previous_core in self.cores:
                 self.selected_core = previous_core
 
+    def unlock_device(self) -> None:
+        """Inject DCS CSM keys before CoreSight discovery.
+
+        Zone GRAB + cold POR locks AHB until CSMKEY is written. The stock
+        CoreSight sequence runs discovery before ``post_connect_hook``, so
+        default key apply must happen here (after ``dp_init``). User scripts
+        only need ``configure_startup(decrypt_keys=...)`` / ``will_connect``;
+        optional user ``unlock_device`` still runs first when present.
+        """
+        if self.delegate_implements('unlock_device'):
+            self.call_delegate('unlock_device')
+        try:
+            LOG.info("G32R502 unlock_device: r502_dcs_setup before discovery")
+            self.r502_dcs_setup(log_sequence=True)
+        except exceptions.Error as exc:
+            LOG.warning("G32R502 unlock_device: r502_dcs_setup failed: %s", exc)
+
     def post_connect_hook(self):
+        # After reset release: CSM refresh + bootmode/CPU/vector bring-up.
         self.apply_startup_configuration()
 
     def reset(self, reset_type=None):

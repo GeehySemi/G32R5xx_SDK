@@ -4,9 +4,9 @@
 //
 // TITLE:   g32r502 ADC Support Functions.
 //
-// VERSION: 1.0.0
+// VERSION: 1.0.1
 //
-// DATE:    2026-06-30
+// DATE:    2026-12-18
 //
 //###########################################################################
 //
@@ -49,6 +49,9 @@
 // 1. Updated header file title for G32R502 ADC support functions.
 // 2. Changed file name to g32r502_adc.c to reflect the new architecture.
 // 3. Adjusted data types and memory addresses to match G32R502 specifics.
+// - 2026-12-18:
+// 1. Program the shared 2.5 V reference select for ADCA and ADCC in SetVREF.
+// 2. Treat the internal 3.3 V offset trim as the 1.65 V buffer.
 //
 //###########################################################################
 
@@ -59,16 +62,15 @@
 #include "g32r502_examples.h"    // Examples Include File
 
 //
-// SetVREF - Set the shared ADC VREF mode and offset trim.
-// Offset trim for Internal VREF 3.3 is unique. All other modes use the same
+// SetVREF - Set Vref mode. Function to select reference mode and offset trim.
+// Offset trim for Internal VREF 3.3 is unique.  All other modes use the same
 // offset trim. Also note that when the mode parameter is ADC_EXTERNAL, the
-// ref parameter has no effect. On G32R502, ADCA and ADCC share the same VREFH
-// source configuration, so both modules are configured together.
+// ref parameter has no effect. On G32R502, ADCA and ADCC share VREFH, so both
+// reference selects are programmed together (no per-module argument).
 //
 void SetVREF(int mode, int ref)
 {
     uint32_t *offset, offval;
-    Uint16 refModeSelA, refModeSelC;
 
     //
     // Define offset locations from OTP
@@ -77,23 +79,22 @@ void SetVREF(int mode, int ref)
 
     if((mode == ADC_INTERNAL) && (ref == ADC_VREF3P3))
     {
-        offval = (*offset) >> 8;    // Internal / 3.3V mode offset
+        offval = (*offset) >> 8;    // Internal / 1.65v mode offset
     }
     else
     {
         offval = (*offset) & 0xFF;  // All other modes
     }
 
-    refModeSelA = (mode == ADC_EXTERNAL) ? 3U : 0U;
-    refModeSelC = (mode == ADC_EXTERNAL) ? 1U : 0U;
-
     //
-    // Write offset trim values and configure reference modes
+    // Write offset trim and configure both ADC reference sources together.
     //
     WRPRT_DISABLE;
     AdcaRegs.ADCOFFTRIM.bit.OFFTRIM = offval;
-    ASRegs.ANAREFCTL.bit.ANAREFASEL = refModeSelA;
-    ASRegs.ANAREFCTL.bit.ANAREFCSEL = refModeSelC;
+    ASRegs.ANAREFCTL.bit.ANAREFASEL = (mode == ADC_EXTERNAL) ? 3 : 0;
+    ASRegs.ANAREFCTL.bit.ANAREFCSEL = mode;
+    ASRegs.ANAREFCTL.bit.ANAREFA2P5SEL = (ref == ADC_VREF2P5) ? 3 : 0;
+    ASRegs.ANAREFCTL.bit.ANAREFC2P5SEL = ref;
     WRPRT_ENABLE;
 }
 

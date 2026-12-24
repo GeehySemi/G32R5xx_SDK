@@ -288,7 +288,7 @@ void initADCSOC(void)
                                            // 4:A4   5:A5   6:A6   7:A7
                                            // 8:A8   9:A9   A:A10  B:A11
                                            // C:A12  D:A13  E:A14  F:A15
-    AdcaRegs.ADCSOC0CTL.bit.ACQPS = 9;     // Sample window is 10 SYSCLK cycles
+    AdcaRegs.ADCSOC0CTL.bit.ACQPS = 19;    // 20 SYSCLK cycles (100 ns @ 200 MHz; AHB==SYSCLK)
     AdcaRegs.ADCSOC0CTL.bit.TRIGSEL = 5;   // Trigger on PWM1 SOCA
 
     AdcaRegs.ADCINTSEL1N2.bit.INT1SEL = 0; // End of SOC0 will set INT1 flag

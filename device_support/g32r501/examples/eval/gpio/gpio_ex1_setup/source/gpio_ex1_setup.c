@@ -228,20 +228,22 @@ void setup1GPIO(void)
     InputXbarRegs.INPUT3SELECT = 14;      // GPIO14 = TZ3
 
     //
-    // Enable SPI-A on GPIO16 - GPIO19
+    // Enable SPI-A on GPIO16 - GPIO18, STE on GPIO11
     //
     GpioCtrlRegs.GPAPUD.bit.GPIO16 = 0;   // Enable pullup on GPIO16
     GpioCtrlRegs.GPAPUD.bit.GPIO17 = 0;   // Enable pullup on GPIO17
     GpioCtrlRegs.GPAPUD.bit.GPIO18 = 0;   // Enable pullup on GPIO18
-    GpioCtrlRegs.GPAPUD.bit.GPIO19 = 0;   // Enable pullup on GPIO19
+    GpioCtrlRegs.GPAPUD.bit.GPIO11 = 0;   // Enable pullup on GPIO11
     GpioCtrlRegs.GPAQSEL2.bit.GPIO16 = 3; // asynch input
     GpioCtrlRegs.GPAQSEL2.bit.GPIO17 = 3; // asynch input
     GpioCtrlRegs.GPAQSEL2.bit.GPIO18 = 3; // asynch input
-    GpioCtrlRegs.GPAQSEL2.bit.GPIO19 = 3; // asynch input
+    GpioCtrlRegs.GPAQSEL1.bit.GPIO11 = 3; // asynch input
     GpioCtrlRegs.GPAMUX2.bit.GPIO16 = 1;  // GPIO16 = SPICLKA
     GpioCtrlRegs.GPAMUX2.bit.GPIO17 = 1;  // GPIO17 = SPIS0MIA
     GpioCtrlRegs.GPAMUX2.bit.GPIO18 = 1;  // GPIO18 = SPICLKA
-    GpioCtrlRegs.GPAMUX2.bit.GPIO19 = 1;  // GPIO19 = SPISTEA
+    GpioCtrlRegs.GPAMUX1.bit.GPIO11 = 0;
+    GpioCtrlRegs.GPAGMUX1.bit.GPIO11 = 1;
+    GpioCtrlRegs.GPAMUX1.bit.GPIO11 = 3;  // GPIO11 = SPISTEA
 
     //
     // Enable QEP1 on GPIO's 22,23,40,41
@@ -421,20 +423,22 @@ void setup2GPIO(void)
     GpioCtrlRegs.GPAMUX2.bit.GPIO25 = 1;  // GPIO25 = SPISTEA
 
     //
-    // Enable SPI-A on GPIO16 - GPIO19
+    // Enable SPI-A on GPIO16 - GPIO18, STE on GPIO11
     //
     GpioCtrlRegs.GPAPUD.bit.GPIO16 = 0;  // Enable pull-up on GPIO16 (SPISIMOA)
     GpioCtrlRegs.GPAPUD.bit.GPIO17 = 0;  // Enable pull-up on GPIO17 (SPISOMIA)
     GpioCtrlRegs.GPAPUD.bit.GPIO18 = 0;  // Enable pull-up on GPIO18 (SPICLKA)
-    GpioCtrlRegs.GPAPUD.bit.GPIO19 = 0;  // Enable pull-up on GPIO19 (SPISTEA)
+    GpioCtrlRegs.GPAPUD.bit.GPIO11 = 0;  // Enable pull-up on GPIO11 (SPISTEA)
     GpioCtrlRegs.GPAQSEL2.bit.GPIO16 = 3; // asynch input
     GpioCtrlRegs.GPAQSEL2.bit.GPIO17 = 3; // asynch input
     GpioCtrlRegs.GPAQSEL2.bit.GPIO18 = 3; // asynch input
-    GpioCtrlRegs.GPAQSEL2.bit.GPIO19 = 3; // asynch input
+    GpioCtrlRegs.GPAQSEL1.bit.GPIO11 = 3; // asynch input
     GpioCtrlRegs.GPAMUX2.bit.GPIO16 = 1;  // GPIO16 = SPISIMOA
     GpioCtrlRegs.GPAMUX2.bit.GPIO17 = 1;  // GPIO17 = SPISOMIA
     GpioCtrlRegs.GPAMUX2.bit.GPIO18 = 1;  // GPIO18 = SPICLKA
-    GpioCtrlRegs.GPAMUX2.bit.GPIO19 = 1;  // GPIO19 = SPISTEA
+    GpioCtrlRegs.GPAMUX1.bit.GPIO11 = 0;
+    GpioCtrlRegs.GPAGMUX1.bit.GPIO11 = 1;
+    GpioCtrlRegs.GPAMUX1.bit.GPIO11 = 3;  // GPIO11 = SPISTEA
 
     //
     // Enable CAP2 on GPIO24

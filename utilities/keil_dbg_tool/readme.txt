@@ -115,8 +115,8 @@ r502_dbg.ini template (published SDK)
          <example>\project\MDK\r502_dbg.ini
 
   Then build once so keil_dbg_tool updates SP/PC. Full steps:
-  docs\getting_started\sdk_getting_started_zh.md (Section 5.1)
-  docs\getting_started\sdk_getting_started_en.md (Section 5.1)
+  docs\_workspace\reference_g32r502\getting_started\sdk_getting_started_zh.md (Section 5.1)
+  docs\_workspace\reference_g32r502\getting_started\sdk_getting_started_en.md (Section 5.1)
 
 Directory layout
 ----------------
@@ -133,12 +133,6 @@ Rebuild exe (developers)
 
   1. pip install -r src\requirements.txt
   2. Run build_exe.bat
-  3. See src\README.md for details and design doc path.
-
-Design document
----------------
-
-  docs\develop\keil_dbg_tool\keil_dbg_tool_pc_msp_design.md
-  (G32R502 SDK reference; concepts apply to other G32R5xx packages.)
+  3. See src\README.md for build details and source layout.
 
 ================================================================================

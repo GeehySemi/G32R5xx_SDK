@@ -5386,13 +5386,7 @@
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
-                        <field>
-                            <name>TRIPINPUT15</name>
-                            <description>TRIP Input 15</description>
-                            <bitOffset>14</bitOffset>
-                            <bitWidth>1</bitWidth>
-                        </field>
-                    </fields>
+</fields>
                 </register>
                 <register>
                     <name>DCALTRIPSEL</name>
@@ -5481,13 +5475,7 @@
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
-                        <field>
-                            <name>TRIPINPUT15</name>
-                            <description>TRIP Input 15</description>
-                            <bitOffset>14</bitOffset>
-                            <bitWidth>1</bitWidth>
-                        </field>
-                    </fields>
+</fields>
                 </register>
                 <register>
                     <name>DCBHTRIPSEL</name>
@@ -5576,13 +5564,7 @@
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
-                        <field>
-                            <name>TRIPINPUT15</name>
-                            <description>TRIP Input 15</description>
-                            <bitOffset>14</bitOffset>
-                            <bitWidth>1</bitWidth>
-                        </field>
-                    </fields>
+</fields>
                 </register>
                 <register>
                     <name>DCBLTRIPSEL</name>
@@ -5671,13 +5653,7 @@
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
-                        <field>
-                            <name>TRIPINPUT15</name>
-                            <description>TRIP Input 15</description>
-                            <bitOffset>14</bitOffset>
-                            <bitWidth>1</bitWidth>
-                        </field>
-                    </fields>
+</fields>
                 </register>
                 <register>
                     <name>PWMLOCK</name>

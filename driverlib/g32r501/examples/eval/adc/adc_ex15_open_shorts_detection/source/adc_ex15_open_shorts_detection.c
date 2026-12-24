@@ -536,7 +536,7 @@ void configureADC(uint32_t adcBase)
 void configureADCSOC(uint32_t adcBase, uint16_t channel)
 {
     //
-    // Determine minimum acquisition window (in SYSCLKS) based on resolution
+    // Determine minimum acquisition window (in APBCLK cycles) based on resolution
     // - NOTE: A longer sampling window will be required if the ADC driving
     //   source is less than ideal (an ideal source would be a high bandwidth
     //   op-amp with a small series resistance).

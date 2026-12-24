@@ -4,9 +4,9 @@
 //
 // TITLE:   Definitions for the PWM registers.
 //
-// VERSION: 1.0.0
+// VERSION: 1.0.1
 //
-// DATE:    2026-06-30
+// DATE:    2026-12-18
 //
 //###########################################################################
 //
@@ -47,6 +47,9 @@
 // Modifications:
 // - 2026-06-30:
 // 1. Update register naming and access rules.
+// - 2026-12-18:
+// 1. Reserve PWM digital-compare trip-select bit 14. Trip Input 15 is no longer
+//    a select bit.
 //
 //###########################################################################
 #ifndef G32R502_PWM_H
@@ -977,8 +980,7 @@ struct DCAHTRIPSEL_BITS {               // bits description
     Uint16 TRIPINPUT12:1;               // 11 Trip Input 12 Select to DCAH Mux
     Uint16 rsvd1:1;                     // 12 Reserved
     Uint16 TRIPINPUT14:1;               // 13 Trip Input 14 Select to DCAH Mux
-    Uint16 TRIPINPUT15:1;               // 14 Trip Input 15 Select to DCAH Mux
-    Uint16 rsvd2:1;                     // 15 Reserved
+    Uint16 rsvd2:2;                     // 15:14 Reserved
 };
 
 union DCAHTRIPSEL_REG {
@@ -1001,8 +1003,7 @@ struct DCALTRIPSEL_BITS {               // bits description
     Uint16 TRIPINPUT12:1;               // 11 Trip Input 12 Select to DCAL Mux
     Uint16 rsvd1:1;                     // 12 Reserved
     Uint16 TRIPINPUT14:1;               // 13 Trip Input 14 Select to DCAL Mux
-    Uint16 TRIPINPUT15:1;               // 14 Trip Input 15 Select to DCAL Mux
-    Uint16 rsvd2:1;                     // 15 Reserved
+    Uint16 rsvd2:2;                     // 15:14 Reserved
 };
 
 union DCALTRIPSEL_REG {
@@ -1025,8 +1026,7 @@ struct DCBHTRIPSEL_BITS {               // bits description
     Uint16 TRIPINPUT12:1;               // 11 Trip Input 12 Select to DCBH Mux
     Uint16 rsvd1:1;                     // 12 Reserved
     Uint16 TRIPINPUT14:1;               // 13 Trip Input 14 Select to DCBH Mux
-    Uint16 TRIPINPUT15:1;               // 14 Trip Input 15 Select to DCBH Mux
-    Uint16 rsvd2:1;                     // 15 Reserved
+    Uint16 rsvd2:2;                     // 15:14 Reserved
 };
 
 union DCBHTRIPSEL_REG {
@@ -1049,8 +1049,7 @@ struct DCBLTRIPSEL_BITS {               // bits description
     Uint16 TRIPINPUT12:1;               // 11 Trip Input 12 Select to DCBL Mux
     Uint16 rsvd1:1;                     // 12 Reserved
     Uint16 TRIPINPUT14:1;               // 13 Trip Input 14 Select to DCBL Mux
-    Uint16 TRIPINPUT15:1;               // 14 Trip Input 15 Select to DCBL Mux
-    Uint16 rsvd2:1;                     // 15 Reserved
+    Uint16 rsvd2:2;                     // 15:14 Reserved
 };
 
 union DCBLTRIPSEL_REG {

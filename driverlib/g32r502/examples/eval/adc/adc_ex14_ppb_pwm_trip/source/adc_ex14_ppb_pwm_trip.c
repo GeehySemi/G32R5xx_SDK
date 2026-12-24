@@ -453,9 +453,10 @@ void configureADCSOC(uint32_t adcBase, uint16_t channel)
     uint16_t acqps;
 
     //
-    // Minimum acquisition window (in SYSCLKS)
+    // Minimum acquisition window (in SYSCLK cycles)
+    // 16 SYSCLK cycles (80 ns @ 200 MHz; AHB==SYSCLK)
     //
-    acqps = 8U;
+    acqps = 16U;
 
     //
     // Select the channel to convert

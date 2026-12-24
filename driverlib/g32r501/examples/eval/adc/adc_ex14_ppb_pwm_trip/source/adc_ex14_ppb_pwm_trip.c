@@ -559,7 +559,7 @@ void configureADCSOC(uint32_t adcBase, uint16_t channel)
     uint16_t acqps;
 
     //
-    // Determine minimum acquisition window (in SYSCLKS)
+    // Determine minimum acquisition window (in APBCLK cycles)
     //
     acqps = 8; // 80ns
     //

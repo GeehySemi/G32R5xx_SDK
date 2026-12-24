@@ -1,14 +1,16 @@
 FILE:    readme.txt
-TITLE:   G32R502 Eclipse LD template selection and comment alignment
-VERSION: 1.0.0
-DATE:    2026-08-10
+TITLE:   G32R502 Eclipse LD template selection
+VERSION: 1.0.1
+DATE:    2026-12-16
 
 G32R502 Eclipse Linker Script Templates
 =======================================
 
 Location: device_support/g32r502/common/ld/_template/
 
-This directory holds the 16 fixed-layout Eclipse / llvm-lld masters used by the linker-script verification matrix. This refresh aligns their comment shape with G32R501 while keeping every template's capacity, VECTOR mode, RWZI mode, and section placement unchanged.
+This directory holds the 16 fixed-layout Eclipse / llvm-lld masters used by the
+linker-script verification matrix. Every template keeps its own capacity,
+VECTOR mode, RWZI mode, and section placement.
 
 Default product masters in the parent directory
 -----------------------------------------------
@@ -44,13 +46,6 @@ cbus_flash_noramvector/
 
 itcm_ram_noramvector/
   g32r502xc_itcm_ram_noramvector_rwzi_dtcm.ld    -> IR-NV-R0
-
-Verification policy for this batch
-----------------------------------
-
-- All 16 template LD files receive the same comment / banner / version refresh.
-- Static gate checks all 16 files for version and semantic-equivalence.
-- Board-level sampling covers at least 30% of the template set (5 / 16), with at least one case from each subdirectory.
 
 Use in a project
 ----------------

@@ -338,7 +338,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls>-mcpu=cortex-m52+cdecp0</MiscControls>
-              <Define>__G32R501XX__,__ARM_ARCH_8_1M_MAIN___,__ARM_TARGET_COPROC,__G32R501__,__CORE_CPU0__,G32R501_EVAL,__ZIDIAN_FCAU__</Define>
+              <Define>__G32R501XX__,__ARM_ARCH_8_1M_MAIN___,__ARM_TARGET_COPROC,__G32R501__,__CORE_CPU1__,G32R501_EVAL,__ZIDIAN_FCAU__</Define>
               <Undefine></Undefine>
               <IncludePath>..\..\;..\..\include;..\..\..\common;..\..\..\..\..\Source\include;..\..\..\..\..\Source\portable\GCC\ARM_CM52_NTZ\non_secure;..\..\..\..\..\..\..\device_support\common\CMSIS\Core\Include;..\..\..\..\..\..\..\device_support\g32r501\common\device\Geehy;..\..\..\..\..\..\..\device_support\g32r501\common\device\Geehy\system_eval\include;..\..\..\..\..\..\..\device_support\common\device\Geehy\system_eval\include;..\..\..\..\..\..\..\device_support\g32r501\common\include;..\..\..\..\..\..\..\device_support\g32r501\headers\include;..\..\..\..\..\..\..\driverlib\g32r501\boards_support\eval\include;..\..\..\..\..\..\..\driverlib\g32r501\driverlib;..\..\..\..\..\..\..\driverlib\g32r501\driverlib\inc;..\..\..\..\..\..\..\libraries\dsp\FPU\g32r501\include;..\..\..\..\..\..\..\libraries\dsp\VCU\g32r501\include;..\..\..\..\..\..\..\libraries\dsp\Fixed_Point\g32r501\include;..\..\..\..\..\..\..\libraries\math\FPUfastRTS\g32r501\include;..\..\..\..\..\..\..\libraries\math\Fix32math\g32r501\include</IncludePath>
             </VariousControls>

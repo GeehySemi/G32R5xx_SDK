@@ -52360,90 +52360,90 @@
             </addressBlock>
             <registers>
                 <register>
-                    <name>DBGMCU_IDCODE</name>
-                    <displayName>DBGMCU_IDCODE</displayName>
+                    <name>IDCODE</name>
+                    <displayName>IDCODE</displayName>
                     <description>Device ID register </description>
                     <addressOffset>0x00</addressOffset>
                     <size>32</size>
                     <access>read-write</access>
-                    <resetValue>0x00210007</resetValue>
+                    <resetValue>0x0021A007</resetValue>
                     <fields>
                         <field>
-                            <name>EQR</name>
-                            <description>Equipment Recognition</description>
+                            <name>DEV_ID</name>
+                            <description>Device ID</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>12</bitWidth>
                         </field>
                         <field>
-                            <name>WVR</name>
-                            <description>Wafer Version Recognition</description>
+                            <name>REV_ID</name>
+                            <description>Revision ID</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>16</bitWidth>
                         </field>
                     </fields>
                 </register>
                 <register>
-                    <name>DBGMCU_CTRL</name>
-                    <displayName>DBGMCU_CTRL</displayName>
-                    <description>Debug MCU Control register</description>
+                    <name>CFG</name>
+                    <displayName>CFG</displayName>
+                    <description>Debug MCU configuration register</description>
                     <addressOffset>0x04</addressOffset>
                     <size>32</size>
                     <access>read-write</access>
                     <resetValue>0x0</resetValue>
                     <fields>
                         <field>
-                            <name>STOP_CLK_EN</name>
+                            <name>DBG_STOP_EN</name>
                             <description>Enable the system clock when MCU is debugged in stop mode</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_GTS_STOP0</name>
+                            <name>CPU0_GTS_HALT</name>
                             <description>The global timestamp is stop when CPU0 enters HALT mode</description>
                             <bitOffset>6</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_GTS_STOP1</name>
+                            <name>CPU1_GTS_HALT</name>
                             <description>The global timestamp is stop when CPU1 enters HALT mode</description>
                             <bitOffset>7</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_INT_REP0</name>
-                            <description>The response is interrupt when CPU0 in HALT mode</description>
+                            <name>CPU0_REAL_TIME_MODE</name>
+                            <description>CPU0 real-time mode</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_INT_REP1</name>
-                            <description>The response is interrupt when CPU1 in HALT mode</description>
+                            <name>CPU1_REAL_TIME_MODE</name>
+                            <description>CPU1 real-time mode</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>REAL_INT0</name>
+                            <name>CPU0_INT_RUN_MODE</name>
                             <description>Interrupt run cannot enter HALT when CPU0 in real-time mode</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>REAL_INT1</name>
+                            <name>CPU1_INT_RUN_MODE</name>
                             <description>Interrupt run cannot enter HALT when CPU1 in real-time mode</description>
                             <bitOffset>19</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>TRGIODIRSEL</name>
-                            <description>TRGIO direction select</description>
+                            <name>TRGOEN</name>
+                            <description>TRGIO direction select / trigger output enable</description>
                             <bitOffset>28</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                     </fields>
                 </register>
                 <register>
-                    <name>DBGMCU_APB1CFG0</name>
-                    <displayName>DBGMCU_APB1CFG0</displayName>
+                    <name>APB1CFG0</name>
+                    <displayName>APB1CFG0</displayName>
                     <description>CPU0 APB1 Debug MCU configuration register</description>
                     <addressOffset>0x30</addressOffset>
                     <size>32</size>
@@ -52451,145 +52451,145 @@
                     <resetValue>0xF</resetValue>
                     <fields>
                         <field>
-                            <name>HALT_PWM1_STS0</name>
+                            <name>DBG_CPU0_PWM1</name>
                             <description>Configure PWM1 work status when CPU0 is in HALT mode</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM2_STS0</name>
+                            <name>DBG_CPU0_PWM2</name>
                             <description>Configure PWM2 work status when CPU0 is in HALT mode</description>
                             <bitOffset>1</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM3_STS0</name>
+                            <name>DBG_CPU0_PWM3</name>
                             <description>Configure PWM3 work status when CPU0 is in HALT mode</description>
                             <bitOffset>2</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM4_STS0</name>
+                            <name>DBG_CPU0_PWM4</name>
                             <description>Configure PWM4 work status when CPU0 is in HALT mode</description>
                             <bitOffset>3</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM5_STS0</name>
+                            <name>DBG_CPU0_PWM5</name>
                             <description>Configure PWM5 work status when CPU0 is in HALT mode</description>
                             <bitOffset>4</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM6_STS0</name>
+                            <name>DBG_CPU0_PWM6</name>
                             <description>Configure PWM6 work status when CPU0 is in HALT mode</description>
                             <bitOffset>5</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM7_STS0</name>
+                            <name>DBG_CPU0_PWM7</name>
                             <description>Configure PWM7 work status when CPU0 is in HALT mode</description>
                             <bitOffset>6</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM8_STS0</name>
+                            <name>DBG_CPU0_PWM8</name>
                             <description>Configure PWM8 work status when CPU0 is in HALT mode</description>
                             <bitOffset>7</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP1_STS0</name>
+                            <name>DBG_CPU0_CAP1</name>
                             <description>Configure CAP1 work status when CPU0 is in HALT mode</description>
                             <bitOffset>8</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP2_STS0</name>
+                            <name>DBG_CPU0_CAP2</name>
                             <description>Configure CAP2 work status when CPU0 is in HALT mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP3_STS0</name>
+                            <name>DBG_CPU0_CAP3</name>
                             <description>Configure CAP3 work status when CPU0 is in HALT mode</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP4_STS0</name>
+                            <name>DBG_CPU0_CAP4</name>
                             <description>Configure CAP4 work status when CPU0 is in HALT mode</description>
                             <bitOffset>11</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP5_STS0</name>
+                            <name>DBG_CPU0_CAP5</name>
                             <description>Configure CAP5 work status when CPU0 is in HALT mode</description>
                             <bitOffset>12</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP6_STS0</name>
+                            <name>DBG_CPU0_CAP6</name>
                             <description>Configure CAP6 work status when CPU0 is in HALT mode</description>
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP7_STS0</name>
+                            <name>DBG_CPU0_CAP7</name>
                             <description>Configure CAP7 work status when CPU0 is in HALT mode</description>
                             <bitOffset>14</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP1_STS0</name>
+                            <name>DBG_CPU0_COMP1</name>
                             <description>Configure COMP1 work status when CPU0 is in HALT mode</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP2_STS0</name>
+                            <name>DBG_CPU0_COMP2</name>
                             <description>Configure COMP2 work status when CPU0 is in HALT mode</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP3_STS0</name>
+                            <name>DBG_CPU0_COMP3</name>
                             <description>Configure COMP3 work status when CPU0 is in HALT mode</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP4_STS0</name>
+                            <name>DBG_CPU0_COMP4</name>
                             <description>Configure COMP4 work status when CPU0 is in HALT mode</description>
                             <bitOffset>19</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP5_STS0</name>
+                            <name>DBG_CPU0_COMP5</name>
                             <description>Configure COMP5 work status when CPU0 is in HALT mode</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP6_STS0</name>
+                            <name>DBG_CPU0_COMP6</name>
                             <description>Configure COMP6 work status when CPU0 is in HALT mode</description>
                             <bitOffset>21</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP7_STS0</name>
+                            <name>DBG_CPU0_COMP7</name>
                             <description>Configure COMP7 work status when CPU0 is in HALT mode</description>
                             <bitOffset>22</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_QEP1_STS0</name>
+                            <name>DBG_CPU0_QEP1</name>
                             <description>Configure QEP1 work status when CPU0 is in HALT mode</description>
                             <bitOffset>24</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_QEP2_STS0</name>
+                            <name>DBG_CPU0_QEP2</name>
                             <description>Configure QEP2 work status when CPU0 is in HALT mode</description>
                             <bitOffset>25</bitOffset>
                             <bitWidth>1</bitWidth>
@@ -52597,8 +52597,8 @@
                     </fields>
                 </register>
                 <register>
-                    <name>DBGMCU_APB1CFG1</name>
-                    <displayName>DBGMCU_APB1CFG1</displayName>
+                    <name>APB1CFG1</name>
+                    <displayName>APB1CFG1</displayName>
                     <description>CPU1 APB1 Debug MCU configuration register</description>
                     <addressOffset>0x34</addressOffset>
                     <size>32</size>
@@ -52606,145 +52606,145 @@
                     <resetValue>0x0</resetValue>
                     <fields>
                         <field>
-                            <name>HALT_PWM1_STS1</name>
+                            <name>DBG_CPU1_PWM1</name>
                             <description>Configure PWM1 work status when CPU1 is in HALT mode</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM2_STS1</name>
+                            <name>DBG_CPU1_PWM2</name>
                             <description>Configure PWM2 work status when CPU1 is in HALT mode</description>
                             <bitOffset>1</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM3_STS1</name>
+                            <name>DBG_CPU1_PWM3</name>
                             <description>Configure PWM3 work status when CPU1 is in HALT mode</description>
                             <bitOffset>2</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM4_STS1</name>
+                            <name>DBG_CPU1_PWM4</name>
                             <description>Configure PWM4 work status when CPU1 is in HALT mode</description>
                             <bitOffset>3</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM5_STS1</name>
+                            <name>DBG_CPU1_PWM5</name>
                             <description>Configure PWM5 work status when CPU1 is in HALT mode</description>
                             <bitOffset>4</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM6_STS1</name>
+                            <name>DBG_CPU1_PWM6</name>
                             <description>Configure PWM6 work status when CPU1 is in HALT mode</description>
                             <bitOffset>5</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM7_STS1</name>
+                            <name>DBG_CPU1_PWM7</name>
                             <description>Configure PWM7 work status when CPU1 is in HALT mode</description>
                             <bitOffset>6</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_PWM8_STS1</name>
+                            <name>DBG_CPU1_PWM8</name>
                             <description>Configure PWM8 work status when CPU1 is in HALT mode</description>
                             <bitOffset>7</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP1_STS1</name>
+                            <name>DBG_CPU1_CAP1</name>
                             <description>Configure CAP1 work status when CPU1 is in HALT mode</description>
                             <bitOffset>8</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP2_STS1</name>
+                            <name>DBG_CPU1_CAP2</name>
                             <description>Configure CAP2 work status when CPU1 is in HALT mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP3_STS1</name>
+                            <name>DBG_CPU1_CAP3</name>
                             <description>Configure CAP3 work status when CPU1 is in HALT mode</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP4_STS1</name>
+                            <name>DBG_CPU1_CAP4</name>
                             <description>Configure CAP4 work status when CPU1 is in HALT mode</description>
                             <bitOffset>11</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP5_STS1</name>
+                            <name>DBG_CPU1_CAP5</name>
                             <description>Configure CAP5 work status when CPU1 is in HALT mode</description>
                             <bitOffset>12</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP6_STS1</name>
+                            <name>DBG_CPU1_CAP6</name>
                             <description>Configure CAP6 work status when CPU1 is in HALT mode</description>
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CAP7_STS1</name>
+                            <name>DBG_CPU1_CAP7</name>
                             <description>Configure CAP7 work status when CPU1 is in HALT mode</description>
                             <bitOffset>14</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP1_STS1</name>
+                            <name>DBG_CPU1_COMP1</name>
                             <description>Configure COMP1 work status when CPU1 is in HALT mode</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP2_STS1</name>
+                            <name>DBG_CPU1_COMP2</name>
                             <description>Configure COMP2 work status when CPU1 is in HALT mode</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP3_STS1</name>
+                            <name>DBG_CPU1_COMP3</name>
                             <description>Configure COMP3 work status when CPU1 is in HALT mode</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP4_STS1</name>
+                            <name>DBG_CPU1_COMP4</name>
                             <description>Configure COMP4 work status when CPU1 is in HALT mode</description>
                             <bitOffset>19</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP5_STS1</name>
+                            <name>DBG_CPU1_COMP5</name>
                             <description>Configure COMP5 work status when CPU1 is in HALT mode</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP6_STS1</name>
+                            <name>DBG_CPU1_COMP6</name>
                             <description>Configure COMP6 work status when CPU1 is in HALT mode</description>
                             <bitOffset>21</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_COMP7_STS1</name>
+                            <name>DBG_CPU1_COMP7</name>
                             <description>Configure COMP7 work status when CPU1 is in HALT mode</description>
                             <bitOffset>22</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_QEP1_STS1</name>
+                            <name>DBG_CPU1_QEP1</name>
                             <description>Configure QEP1 work status when CPU1 is in HALT mode</description>
                             <bitOffset>24</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_QEP2_STS1</name>
+                            <name>DBG_CPU1_QEP2</name>
                             <description>Configure QEP2 work status when CPU1 is in HALT mode</description>
                             <bitOffset>25</bitOffset>
                             <bitWidth>1</bitWidth>
@@ -52752,8 +52752,8 @@
                     </fields>
                 </register>
                 <register>
-                    <name>DBGMCU_APB2CFG0</name>
-                    <displayName>DBGMCU_APB2CFG0</displayName>
+                    <name>APB2CFG0</name>
+                    <displayName>APB2CFG0</displayName>
                     <description>CPU0 APB2 Debug MCU configuration register</description>
                     <addressOffset>0x38</addressOffset>
                     <size>32</size>
@@ -52761,82 +52761,82 @@
                     <resetValue>0x0</resetValue>
                     <fields>
                         <field>
-                            <name>HALT_LINA_STS0</name>
-                            <description>Configure LINA work status when CPU0 is in HALT mode</description>
+                            <name>DBG_CPU0_LIN</name>
+                            <description>Configure LIN work status when CPU0 is in HALT mode</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_UARTA_STS0</name>
+                            <name>DBG_CPU0_UARTA</name>
                             <description>Configure UARTA work status when CPU0 is in HALT mode</description>
                             <bitOffset>1</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_SPIA_STS0</name>
+                            <name>DBG_CPU0_SPIA</name>
                             <description>Configure SPIA work status when CPU0 is in HALT mode</description>
                             <bitOffset>2</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_I2C_STS0</name>
+                            <name>DBG_CPU0_I2C</name>
                             <description>Configure I2C work status when CPU0 is in HALT mode</description>
                             <bitOffset>3</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CANA_STS0</name>
+                            <name>DBG_CPU0_CANA</name>
                             <description>Configure CANA work status when CPU0 is in HALT mode</description>
                             <bitOffset>4</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_UARTB_STS0</name>
+                            <name>DBG_CPU0_UARTB</name>
                             <description>Configure UARTB work status when CPU0 is in HALT mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_SPIB_STS0</name>
-                            <description>Configure SPIAB work status when CPU0 is in HALT mode</description>
+                            <name>DBG_CPU0_SPIB</name>
+                            <description>Configure SPIB work status when CPU0 is in HALT mode</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CANB_STS0</name>
+                            <name>DBG_CPU0_CANB</name>
                             <description>Configure CANB work status when CPU0 is in HALT mode</description>
                             <bitOffset>12</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB1_STS0</name>
+                            <name>DBG_CPU0_FLB1</name>
                             <description>Configure FLB1 work status when CPU0 is in HALT mode</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB2_STS0</name>
+                            <name>DBG_CPU0_FLB2</name>
                             <description>Configure FLB2 work status when CPU0 is in HALT mode</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB3_STS1</name>
-                            <description>Configure FLB3 work status when CPU1 is in HALT mode</description>
+                            <name>DBG_CPU0_FLB3</name>
+                            <description>Configure FLB3 work status when CPU0 is in HALT mode</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB4_STS1</name>
-                            <description>Configure FLB4 work status when CPU1 is in HALT mode</description>
+                            <name>DBG_CPU0_FLB4</name>
+                            <description>Configure FLB4 work status when CPU0 is in HALT mode</description>
                             <bitOffset>19</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                     </fields>
                 </register>
                 <register>
-                    <name>DBGMCU_APB2CFG1</name>
-                    <displayName>DBGMCU_APB2CFG1</displayName>
+                    <name>APB2CFG1</name>
+                    <displayName>APB2CFG1</displayName>
                     <description>CPU1 APB2 Debug MCU configuration register</description>
                     <addressOffset>0x3C</addressOffset>
                     <size>32</size>
@@ -52844,73 +52844,73 @@
                     <resetValue>0x0</resetValue>
                     <fields>
                         <field>
-                            <name>HALT_LINA_STS1</name>
-                            <description>Configure LINA work status when CPU1 is in HALT mode</description>
+                            <name>DBG_CPU1_LIN</name>
+                            <description>Configure LIN work status when CPU1 is in HALT mode</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_UARTA_STS1</name>
+                            <name>DBG_CPU1_UARTA</name>
                             <description>Configure UARTA work status when CPU1 is in HALT mode</description>
                             <bitOffset>1</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_SPIA_STS1</name>
+                            <name>DBG_CPU1_SPIA</name>
                             <description>Configure SPIA work status when CPU1 is in HALT mode</description>
                             <bitOffset>2</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_I2C_STS1</name>
+                            <name>DBG_CPU1_I2C</name>
                             <description>Configure I2C work status when CPU1 is in HALT mode</description>
                             <bitOffset>3</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CANA_STS1</name>
+                            <name>DBG_CPU1_CANA</name>
                             <description>Configure CANA work status when CPU1 is in HALT mode</description>
                             <bitOffset>4</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_UARTB_STS1</name>
+                            <name>DBG_CPU1_UARTB</name>
                             <description>Configure UARTB work status when CPU1 is in HALT mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_SPIB_STS1</name>
-                            <description>Configure SPIAB work status when CPU1 is in HALT mode</description>
+                            <name>DBG_CPU1_SPIB</name>
+                            <description>Configure SPIB work status when CPU1 is in HALT mode</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_CANB_STS1</name>
+                            <name>DBG_CPU1_CANB</name>
                             <description>Configure CANB work status when CPU1 is in HALT mode</description>
                             <bitOffset>12</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB1_STS1</name>
+                            <name>DBG_CPU1_FLB1</name>
                             <description>Configure FLB1 work status when CPU1 is in HALT mode</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB2_STS1</name>
+                            <name>DBG_CPU1_FLB2</name>
                             <description>Configure FLB2 work status when CPU1 is in HALT mode</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB3_STS1</name>
+                            <name>DBG_CPU1_FLB3</name>
                             <description>Configure FLB3 work status when CPU1 is in HALT mode</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_FLB4_STS1</name>
+                            <name>DBG_CPU1_FLB4</name>
                             <description>Configure FLB4 work status when CPU1 is in HALT mode</description>
                             <bitOffset>19</bitOffset>
                             <bitWidth>1</bitWidth>
@@ -52918,8 +52918,8 @@
                     </fields>
                 </register>
                 <register>
-                    <name>DBGMCU_AHB1CFG0</name>
-                    <displayName>DBGMCU_AHB1CFG0</displayName>
+                    <name>AHB1CFG0</name>
+                    <displayName>AHB1CFG0</displayName>
                     <description>CPU0 AHB1 Debug MCU configuration register</description>
                     <addressOffset>0x40</addressOffset>
                     <size>32</size>
@@ -52927,46 +52927,40 @@
                     <resetValue>0x0</resetValue>
                     <fields>
                         <field>
-                            <name>HALT_WDT_STS0</name>
+                            <name>DBG_CPU0_WDT</name>
                             <description>Configure WDT work status when CPU0 is in HALT mode</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_TMR0_STS0</name>
+                            <name>DBG_CPU0_TMR0</name>
                             <description>Configure TMR0 work status when CPU0 is in HALT mode</description>
                             <bitOffset>8</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_TMR1_STS0</name>
+                            <name>DBG_CPU0_TMR1</name>
                             <description>Configure TMR1 work status when CPU0 is in HALT mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_TMR2_STS0</name>
+                            <name>DBG_CPU0_TMR2</name>
                             <description>Configure TMR2 work status when CPU0 is in HALT mode</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_DMA_STS0</name>
+                            <name>DBG_CPU0_DMA</name>
                             <description>Configure DMA work status when CPU0 is in HALT mode</description>
                             <bitOffset>11</bitOffset>
-                            <bitWidth>1</bitWidth>
-                        </field>
-                        <field>
-                            <name>COMP6HNMXSEL</name>
-                            <description>Select source on the COMP6_HN input</description>
-                            <bitOffset>5</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                     </fields>
                 </register>
                 <register>
-                    <name>DBGMCU_AHB1CFG1</name>
-                    <displayName>DBGMCU_AHB1CFG1</displayName>
+                    <name>AHB1CFG1</name>
+                    <displayName>AHB1CFG1</displayName>
                     <description>CPU1 AHB1 Debug MCU configuration register</description>
                     <addressOffset>0x44</addressOffset>
                     <size>32</size>
@@ -52974,31 +52968,31 @@
                     <resetValue>0x0</resetValue>
                     <fields>
                         <field>
-                            <name>HALT_WDT_STS1</name>
+                            <name>DBG_CPU1_WDT</name>
                             <description>Configure WDT work status when CPU1 is in HALT mode</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_TMR0_STS1</name>
+                            <name>DBG_CPU1_TMR0</name>
                             <description>Configure TMR0 work status when CPU1 is in HALT mode</description>
                             <bitOffset>8</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_TMR1_STS1</name>
+                            <name>DBG_CPU1_TMR1</name>
                             <description>Configure TMR1 work status when CPU1 is in HALT mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_TMR2_STS1</name>
+                            <name>DBG_CPU1_TMR2</name>
                             <description>Configure TMR2 work status when CPU1 is in HALT mode</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
-                            <name>HALT_DMA_STS1</name>
+                            <name>DBG_CPU1_DMA</name>
                             <description>Configure DMA work status when CPU1 is in HALT mode</description>
                             <bitOffset>11</bitOffset>
                             <bitWidth>1</bitWidth>

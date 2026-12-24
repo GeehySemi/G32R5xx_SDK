@@ -26,7 +26,11 @@ VECTOR_TABLE_ADDRESS = 0x08000000
 
 
 def will_connect(board):
-    """Apply DCS keys and vector base on the target instance before init."""
+    """Configure DCS keys / vector base before init (before unlock_device).
+
+    Primary CSM inject is target unlock_device, which calls r502_dcs_setup
+    (before CoreSight discovery). This only seeds _decrypt_keys.
+    """
     target = board.target
     if hasattr(target, "configure_startup"):
         target.configure_startup(
@@ -37,6 +41,7 @@ def will_connect(board):
 
 
 def did_connect(board):
+    # Optional second apply after connect (compat with older scripts).
     target = board.target
     if hasattr(target, "set_decrypt_keys"):
         target.set_decrypt_keys(DCS_KEYS)

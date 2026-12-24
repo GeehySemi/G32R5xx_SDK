@@ -14,7 +14,7 @@ Target devices
 
 
 
-  Supported device variants (v1.0.2):
+  Supported device variants (v1.0.3):
 
     G32R501DxCx7
 
@@ -34,11 +34,11 @@ Current release
 
 ---------------
 
-  Version    : 1.0.2
+  Version    : 1.0.3
 
-  Build date : 2026-05-22
+  Build date : 2026-12-10
 
-  Binary     : G32R5xx_AddOn_v1.0.2.exe
+  Binary     : G32R5xx_AddOn_v1.0.3.exe
 
 
 
@@ -76,7 +76,7 @@ Installation
 
   1. Close IAR EWARM.
 
-  2. Run G32R5xx_AddOn_v1.0.2.exe and select the IAR root directory.
+  2. Run G32R5xx_AddOn_v1.0.3.exe and select the IAR root directory.
 
   3. Complete installation and restart IAR EWARM.
 
@@ -91,6 +91,10 @@ Installation
 Version history
 
 ---------------
+
+  1.0.3 (2026-12-10)
+
+    - Update flash download algorithms.
 
   1.0.2 (2026-05-22)
 
@@ -118,7 +122,7 @@ Directory layout
 
 ----------------
 
-  G32R5xx_AddOn_v1.0.2.exe    Installer
+  G32R5xx_AddOn_v1.0.3.exe    Installer
 
   readme.txt                  This file
 

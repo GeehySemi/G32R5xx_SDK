@@ -4,9 +4,9 @@
 //
 // TITLE:   g32r502 Device System Control Initialization & Support Functions.
 //
-// VERSION: 1.0.0
+// VERSION: 1.0.1
 //
-// DATE:    2026-06-30
+// DATE:    2026-12-18
 //
 // DESCRIPTION:  Example initialization of system resources.
 //
@@ -53,6 +53,10 @@
 // 3. Adjusted PLL and DCCOMP initialization functions to align with G32R502
 //    specifics.
 // 4. Updated register accesses and initialization logic for G32R502 device.
+// - 2026-12-18:
+// 1. Hand write protection back around IsPLLValid, and enable it again if the
+//    PLL never validates.
+// 2. Bracket PollX1Counter with write-protection disable and enable.
 //
 //###########################################################################
 
@@ -491,8 +495,6 @@ InitSysPll(Uint16 clock_source, Uint16 imult, Uint16 fmult, Uint16 divsel)
         //
         for(retries = 0; (retries < PLL_RETRIES); retries++)
         {
-            WRPRT_DISABLE;
-
             //
             // Disable SYSPLL (Turn off PLL)
             //
@@ -528,9 +530,13 @@ InitSysPll(Uint16 clock_source, Uint16 imult, Uint16 fmult, Uint16 divsel)
                 timeout--;
             }
 
+            //
+            // IsPLLValid() opens its own WRPRT window, so the guard is
+            // handed back for the call and taken again for the next retry.
+            //
             WRPRT_ENABLE;
-
             status = IsPLLValid(clock_source, imult, fmult);
+            WRPRT_DISABLE;
 
             //
             // Check DCCOMP Status, if no error break the loop
@@ -548,7 +554,6 @@ InitSysPll(Uint16 clock_source, Uint16 imult, Uint16 fmult, Uint16 divsel)
 
     if(status)
     {
-        WRPRT_DISABLE;
         //
         // Set divider to produce slower output frequency to limit current increase
         //
@@ -578,6 +583,14 @@ InitSysPll(Uint16 clock_source, Uint16 imult, Uint16 fmult, Uint16 divsel)
         // Set the divider to user value
         //
         ClkCfgRegs.SYSCLKDIVSEL.bit.PLLSYSCLKDIV = divsel;
+        WRPRT_ENABLE;
+    }
+    else
+    {
+        //
+        // PLL never validated; still hand the guard back so protection is
+        // not left disabled after this function returns.
+        //
         WRPRT_ENABLE;
     }
 }
@@ -643,6 +656,7 @@ PollX1Counter(void)
     //
     // Clear and saturate X1CNT 4 times to guarantee operation
     //
+    WRPRT_DISABLE;
     do
     {
         //
@@ -666,6 +680,7 @@ PollX1Counter(void)
         //
         loopCount++;
     }while(loopCount < 4);
+    WRPRT_ENABLE;
 }
 
 //

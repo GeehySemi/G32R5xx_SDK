@@ -4,9 +4,9 @@
 //
 // TITLE:   Device setup for examples.
 //
-// VERSION: 1.0.0
+// VERSION: 1.0.1
 //
-// DATE:    2026-06-30
+// DATE:    2026-12-18
 //
 //###########################################################################
 //
@@ -53,6 +53,9 @@
 // 4. Optimized delay macros for better timing accuracy in microsecond delays.
 // 5. Aligned G32R502_EVAL GPIO macros with G32R502 EVAL V1.0 schematic
 //    (docs/develop/eval_board); replaced legacy G32R501-style pinout.
+// - 2026-12-18:
+// 1. Note that Device_init raises the core LDO to 1.15 V when SYSCLK is above
+//    160 MHz.
 //
 //###########################################################################
 
@@ -203,6 +206,10 @@ extern "C"
 //
 // 200MHz SYSCLK frequency based on the above DEVICE_SETCLOCK_CFG. Update the
 // code below if a different clock configuration is used!
+//
+//
+// When DEVICE_SYSCLK_FREQ is above 160 MHz, Device_init raises the core LDO
+// to 1.15 V (SYSCTL_LDOVOLT_6) for full-temperature stability.
 //
 #define DEVICE_SYSCLK_FREQ          ((DEVICE_OSCSRC_FREQ * 10) / (1 * 1))
 

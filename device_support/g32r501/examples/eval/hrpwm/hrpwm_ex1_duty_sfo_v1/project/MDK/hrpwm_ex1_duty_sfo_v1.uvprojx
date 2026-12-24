@@ -470,9 +470,9 @@
           <GroupName>library</GroupName>
           <Files>
             <File>
-              <FileName>SFO_AC6.lib</FileName>
+              <FileName>SFO_v2_AC6.lib</FileName>
               <FileType>4</FileType>
-              <FilePath>..\..\..\..\..\..\..\..\libraries\calibration\hrpwm\g32r501\lib\SFO_AC6.lib</FilePath>
+              <FilePath>..\..\..\..\..\..\..\..\libraries\calibration\hrpwm\g32r501\lib\SFO_v2_AC6.lib</FilePath>
             </File>
           </Files>
         </Group>

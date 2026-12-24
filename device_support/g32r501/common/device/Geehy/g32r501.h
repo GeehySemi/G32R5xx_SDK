@@ -4,9 +4,9 @@
 //
 // TITLE:   CMSIS-Core(M) Peripheral Access Layer Header File for G32R501.
 //
-// VERSION: 1.0.1
+// VERSION: 1.0.2
 //
-// DATE:    2025-04-15
+// DATE:    2026-12-18
 //
 //###########################################################################
 // $Copyright:
@@ -23,6 +23,12 @@
 // See the GEEHY SOFTWARE PACKAGE LICENSE for the governing permissions
 // and limitations under the License.
 // $
+//
+// Modifications:
+// - 2026-12-18:
+// 1. Use optimize("O0") and noinline for GCC NO_OPTIMIZE. ARM Compiler 6 and
+//    Clang keep optnone.
+//
 //###########################################################################
 
 #ifndef G32R501_H
@@ -536,9 +542,13 @@ typedef struct
 #if defined (__CC_ARM) || defined (__ICCARM__)
   #define NO_OPTIMIZE _Pragma("optimize=none")
 
-// For GCC or ARM Compiler 6 (AC6)
-#elif defined (__GNUC__) || defined (__ARMCC_VERSION) || defined (__clang__)
+// ARM Compiler 6 accepts optnone. GCC 15 ignores it
+// ("optnone attribute directive ignored"), so force -O0 there.
+// __clang__ is tested first because armclang also defines __GNUC__.
+#elif defined (__clang__) || defined (__ARMCC_VERSION)
   #define NO_OPTIMIZE __attribute__((optnone))
+#elif defined (__GNUC__)
+  #define NO_OPTIMIZE __attribute__((optimize("O0"), noinline))
 
 // Error if no suitable compiler is detected
 #else
