@@ -22,3 +22,12 @@ This SDK is governed by the original Geehy Semiconductor Software License Agreem
 ## Source
 
 [Geehy official software development tools](https://global.geehy.com/design/software)
+
+## SDK version history
+
+| Version | Source tree | Repository snapshot |
+| --- | --- | --- |
+| V1.1.2 | [Browse](https://github.com/GeehySemi/G32R5xx_SDK/tree/381ea5d1bc90d756b6a06a6db45e5d3cbcf4f877) | [Download ZIP](https://github.com/GeehySemi/G32R5xx_SDK/archive/381ea5d1bc90d756b6a06a6db45e5d3cbcf4f877.zip) |
+| V1.1.1 | [Browse](https://github.com/GeehySemi/G32R5xx_SDK/tree/04b89816db8e89ac4716eafd8bc7bdbea14c93af) | [Download ZIP](https://github.com/GeehySemi/G32R5xx_SDK/archive/04b89816db8e89ac4716eafd8bc7bdbea14c93af.zip) |
+
+These ZIP files contain GitHub source snapshots. For the original vendor package and its checksum, see Package information above.
